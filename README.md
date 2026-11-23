@@ -1,8 +1,7 @@
-<p align="center"><img src="assets/banner.svg" alt="Temporis — Time, deadlines, periodic windows and sequence timing"></p>
+<p align="center"><img src="assets/banner.svg" alt="Temporis"></p>
 
 # Temporis
 
-**Time, deadlines, periodic windows and sequence timing.**
 
 > **Status: imported for review; not release-ready.** Candidate assignment and current verification are provisional; see [Audit](docs/AUDIT.md).
 
