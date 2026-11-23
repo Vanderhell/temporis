@@ -1,5 +1,5 @@
-#ifndef PRIMITIVECORE_RTC_IS_LEAP_YEAR_U32_H
-#define PRIMITIVECORE_RTC_IS_LEAP_YEAR_U32_H
+#ifndef TEMPORIS_RTC_IS_LEAP_YEAR_U32_H
+#define TEMPORIS_RTC_IS_LEAP_YEAR_U32_H
 
 #include <stdbool.h>
 #include <stdint.h>

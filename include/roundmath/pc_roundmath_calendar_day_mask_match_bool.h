@@ -1,5 +1,5 @@
-#ifndef PRIMITIVECORE_CALENDAR_DAY_MASK_MATCH_BOOL_H
-#define PRIMITIVECORE_CALENDAR_DAY_MASK_MATCH_BOOL_H
+#ifndef TEMPORIS_CALENDAR_DAY_MASK_MATCH_BOOL_H
+#define TEMPORIS_CALENDAR_DAY_MASK_MATCH_BOOL_H
 #include <stdbool.h>
 #include <stdint.h>
 /* Day-of-month mask: bit 0 selects day 1; invalid day returns false. */

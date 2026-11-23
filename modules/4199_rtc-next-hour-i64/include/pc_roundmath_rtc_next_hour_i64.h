@@ -1,5 +1,5 @@
-#ifndef PRIMITIVECORE_RTC_NEXT_HOUR_I64_H
-#define PRIMITIVECORE_RTC_NEXT_HOUR_I64_H
+#ifndef TEMPORIS_RTC_NEXT_HOUR_I64_H
+#define TEMPORIS_RTC_NEXT_HOUR_I64_H
 #include <stdbool.h>
 #include <stdint.h>
 /* First UTC Unix-second hour boundary strictly after t; failure preserves output. */
