@@ -1,6 +1,6 @@
 #include <stdint.h>
 #include <stdio.h>
-#include "../include/pc_uart_fifo_time_to_full_q.c"
+#include "pc_uart_fifo_time_to_full_q.h"
 int main(void) {
     uint32_t slots, baud, bits, out;
     while (scanf("%u %u %u", &slots, &baud, &bits) == 3) {

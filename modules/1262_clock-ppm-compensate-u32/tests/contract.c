@@ -1,3 +1,4 @@
+#include <stddef.h>
 #include "roundmath/pc_clock_ppm_compensate_u32.h"
 #include <stdint.h>
 #include <stdio.h>

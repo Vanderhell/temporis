@@ -1,4 +1,5 @@
 #include <limits.h>
+#include <stddef.h>
 #include <stdint.h>
 #include "roundmath/pc_clock_ppm_error_i32.h"
 #define CHECK(x) do { if (!(x)) return __LINE__; } while (0)

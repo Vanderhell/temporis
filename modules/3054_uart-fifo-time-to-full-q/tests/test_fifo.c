@@ -1,5 +1,5 @@
 #include <stdint.h>
-#include "pc_uart_fifo_time_to_full_q.c"
+#include "pc_uart_fifo_time_to_full_q.h"
 int main(void) {
     uint32_t out=123u, seed=0xC001D00Du;
     for (uint32_t slots=0; slots<=64; ++slots) {
