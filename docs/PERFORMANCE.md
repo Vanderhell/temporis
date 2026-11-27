@@ -1,10 +1,5 @@
-# Temporis Performance and memory
+# Temporis performance and memory
 
-## Measured project-level evidence
+For this source revision, per-API cycles, median/minimum/maximum timing, test clock, isolated library flash contribution, static RAM contribution and stack usage are **NOT MEASURED**.
 
-- ESP32-S3 project marker: `TEMPORIS_ALL45_PASS`; project test firmware binary: 335712 bytes.
-- Static RAM reported by the toolchain: 22200 bytes for the `WHOLE_SKETCH` scope; this includes the test sketch/runtime and is not an isolated library footprint.
-- Per-API cycles and median/minimum/maximum timings: NOT MEASURED.
-- Isolated library flash, isolated static RAM and measured stack high-water: NOT MEASURED.
-
-Whole-test-firmware size must not be presented as library-only size. No per-operation timing or memory guarantee is claimed.
+Historical whole-firmware size and static-RAM values include validation harness/runtime and are not library-only measurements. No runtime, memory or worst-case performance guarantee is claimed.

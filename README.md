@@ -2,29 +2,47 @@
 
 # Temporis
 
-Time conversion, intervals, counters, scheduling arithmetic, and deadlines.
+Time conversion, intervals, counters, scheduling arithmetic, calendar utilities and protocol deadlines for C99 systems and embedded software.
 
 ## Capabilities
 
-The library provides independent C functions for the operations represented by its public headers. Functions are intended for deterministic use in embedded and systems code; consult the API reference for exact mathematical definitions, ranges, and failure behavior.
+The library provides 57 small operations in category-focused headers:
 
-- C99 implementation with caller-owned inputs, outputs, and state
-- Separate source translation units for selective integration
-- No required operating-system service or dynamic allocation
+- Clock drift and time-unit conversion
+- Periodic scheduling, deadlines and wake-up estimates
+- Modular counters, ring spans and sequence replay windows
+- Calendar, time synchronization and protocol timing helpers
+
+Operations accept caller-owned inputs, outputs and state. The implementation requires no OS services, heap allocation or third-party runtime dependencies. Each public symbol uses the `temporis_` namespace.
+
+## Quick start
+
+```c
+#include <inttypes.h>
+#include <stdio.h>
+#include <temporis/time_ms_from_us_u64.h>
+
+int main(void)
+{
+    uint64_t elapsed_ms = temporis_time_ms_from_us_u64(UINT64_C(1234567));
+    printf("%" PRIu64 " ms\n", elapsed_ms); /* 1234 ms; conversion floors */
+    return 0;
+}
+```
 
 ## Build and test
 
 ```sh
-cmake -S . -B build -DBUILD_TESTING=ON -DSTRICT_WARNINGS=ON -DCMAKE_BUILD_TYPE=Debug
-cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
+cmake -S . -B build -DTEMPORIS_BUILD_TESTS=ON -DTEMPORIS_STRICT_WARNINGS=ON
+cmake --build build
+ctest --test-dir build --output-on-failure
 ```
 
-For direct integration, include the header for each selected operation and compile its corresponding source file. CMake builds a static library and optional host tests.
+CMake exports the `Temporis::Temporis` target and supports installation and `find_package(Temporis CONFIG REQUIRED)`. For direct source integration, include the selected header under `include/temporis/` and compile its matching source file from `src/`, reviewing any explicit includes for shared operation dependencies.
 
 ## Validation status
 
-The repository's host CI workflow is available from the [Actions page](https://github.com/Vanderhell/temporis/actions). The current product APIs have not yet completed the full independent contract and coverage review. ESP32-S3 API-level validation for the current source revision: **HW NOT VERIFIED**. Per-function cycles and isolated flash, static RAM, and stack measurements: **NOT MEASURED**. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md) for the evidence and remaining scope.
+The current host matrix passes 48/48 checks with GCC, Clang and MSVC in Debug and Release. GCC ASan and UBSan each pass 48/48. All 57 callable public operations have direct test calls; differential depth varies by operation. Current-revision ESP32-S3 validation: **HW NOT VERIFIED**. Per-operation cycles and isolated flash, static RAM and stack: **NOT MEASURED**. See [testing](docs/TESTING.md), [audit](docs/AUDIT.md) and [performance](docs/PERFORMANCE.md) for scope and limits.
 
 ## Documentation
 

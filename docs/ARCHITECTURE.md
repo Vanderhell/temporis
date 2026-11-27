@@ -1,20 +1,9 @@
-# Temporis Architecture and integration
+# Temporis architecture
 
-## Project layout
+- `include/temporis/` contains self-contained public C99 headers using the library-specific namespace.
+- `src/` contains explicitly listed production translation units. Private helpers use internal linkage.
+- `tests/` contains enabled CTest programs and direct API tests.
+- `tests/oracle/` preserves hash-verified original headers, sources, module packages, catalogs and tests for provenance and oracle comparison; these files are excluded from the production target and package.
+- `cmake/` contains package configuration for installed `Temporis::Temporis` consumers.
 
-- `include/`: public C headers.
-- `src/`: staged implementation files linked by the static target.
-- `modules/`: preserved candidate packages and provenance, including source tests and historical hardware records when present.
-- `tests/`: tests registered by the root CMake configuration.
-- `catalog/modules.csv`: source-candidate mapping and artifact evidence.
-
-## CMake integration
-
-```cmake
-add_subdirectory(path/to/temporis)
-target_link_libraries(your_target PRIVATE temporis)
-```
-
-For selected-file integration, compile the corresponding `src/*.c` file(s) and add `include/` to the include path. Verify all transitive project dependencies and strict C99 compatibility for the selected subset; imported sources may still need dependency review.
-
-No operating-system service is required by the root library target. Check each selected primitive's implementation for allocation and stack requirements before embedded use.
+The library has no required operating-system, heap or third-party runtime dependency. Selected-file integration requires compiling the chosen source unit and its explicitly included internal dependencies.

@@ -1,17 +1,25 @@
-# Temporis Audit register
+# Temporis audit register
 
-## Scope and current evidence
+## Scope and status
 
-- Project scope: Time, deadlines, periodic windows and sequence timing.
-- Implemented public declarations inventoried from `include/` and matched to `src/`: 57.
-- Candidate package assignments: 54; assignments are provisional and do not establish API equivalence.
-- Root CTest C sources: 45.
-- Direct-call scan: 43 root-test source, 43 preserved module-test source, 14 without a located direct call.
-- Overall readiness: imported for review; not release-ready.
+- Callable public API: **57 functions**; current test source inventory finds direct calls for **57/57**.
+- Public headers: 57 operation declarations plus the shared filter-state type header. All public headers compile together from C99 and C++11 translation units.
+- Private support: LoRa payload-symbol calculation and checked signed subtraction are file-local; neither is exposed as a public operation.
+- Confirmed link defect fixed: `timesync_offset_i64` referenced `checked_sub_i64`, which had a declaration but no implementation in this product. A private checked subtraction helper now rejects signed overflow before evaluation; the direct regression covers extreme overflow and unchanged output.
+- Public namespace: operation symbols/types/macros use the `temporis_` namespace. The `frame_seq_gap` public name reflects its documented operation and has boundary and seeded tests for its half-range behavior.
+- Product artifacts: archived original source/header/test/module/catalog content is preserved under `tests/oracle/`, excluded from production source lists and installs.
 
-## Remaining audit work
+## Current verification
 
-- Manually review test assertions, independent references, and boundary/error behavior for every API; a direct-call scan does not prove meaningful coverage.
-- Add direct tests for the 14 implemented APIs with no located root or preserved module-test call.
-- Add and execute an individually identifiable hardware check for every API before claiming per-primitive ESP32-S3 coverage.
-- Measure per-API performance, isolated library flash/RAM, and stack use before making performance or footprint claims.
+- GCC 16.1.0 MinGW strict Release library + example build: PASS; current CTest matrix under MinGW: NOT RUN.
+- GCC 13.3.0 Ubuntu Debug/Release: PASS, 48/48 each.
+- Clang 18.1.3 Ubuntu Debug/Release: PASS, 48/48 each.
+- MSVC 19.42.34444 Debug/Release: PASS, 48/48 each.
+- ClangCL final revision: NOT RUN.
+- GCC ASan and UBSan (Ubuntu 24.04): PASS, 48/48 each.
+- Package install + external `find_package`: PASS. `add_subdirectory` consumer and direct C source integration: PASS. Whole-archive symbol scan: 57 unique global symbols, all `temporis_`, zero duplicate definitions. Remote workflow on this exact source revision and ESP32-S3 current-revision validation: NOT RUN.
+- Performance and isolated memory footprint: NOT MEASURED.
+
+## Limits
+
+The direct-call inventory is not equivalent to semantic coverage. The newly added deterministic 100,000-case differential loops cover three operations; not every numerical API has reached that sample target. Historical hardware markers from prior names/source revisions are not current-source hardware verification. `frame_seq_gap` interprets sequence distance modulo 2^32 and rejects the exact half-range ambiguity; no multi-wrap recovery is supported.
