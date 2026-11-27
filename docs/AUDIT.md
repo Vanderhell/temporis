@@ -17,7 +17,7 @@
 - MSVC 19.42.34444 Debug/Release: PASS, 48/48 each.
 - ClangCL final revision: NOT RUN.
 - GCC ASan and UBSan (Ubuntu 24.04): PASS, 48/48 each.
-- Package install + external `find_package`: PASS. `add_subdirectory` consumer and direct C source integration: PASS. Whole-archive symbol scan: 57 unique global symbols, all `temporis_`, zero duplicate definitions. Remote workflow on this exact source revision and ESP32-S3 current-revision validation: NOT RUN.
+- Package install + external `find_package`: PASS. `add_subdirectory` consumer and direct C source integration: PASS. Whole-archive symbol scan: 57 unique global symbols, all `temporis_`, zero duplicate definitions. GitHub Actions run `46062788732` for source commit `676894dbcf222939c1f37fabcf24453d4d4d6dde`: all 8 jobs failed before their first step; GitHub annotated failed account payment/spending limit. Remote CI execution: NOT RUN. ESP32-S3 current-revision validation: NOT VERIFIED.
 - Performance and isolated memory footprint: NOT MEASURED.
 
 ## Limits

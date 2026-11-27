@@ -28,4 +28,4 @@ The new direct-gap test includes 100,000 fixed-seed cases each for ratio ceiling
 
 ## Hardware
 
-CMake install + external `find_package`, `add_subdirectory` consumption, direct single-source C integration, C/C++ aggregate-header compilation, and full-archive symbol scan: PASS. Current-revision ESP32-S3 API validation: **HW NOT VERIFIED**. No per-API current firmware, cycle, flash, RAM or stack measurements were run. Historical project-level hardware records are not evidence for the namespaced revision.
+CMake install + external `find_package`, `add_subdirectory` consumption, direct single-source C integration, C/C++ aggregate-header compilation, and full-archive symbol scan: PASS. Current-revision ESP32-S3 API validation: **HW NOT VERIFIED**. No per-API current firmware, cycle, flash, RAM or stack measurements were run. Historical project-level hardware records are not evidence for the namespaced revision. The workflow triggered by source commit `676894dbcf222939c1f37fabcf24453d4d4d6dde` created 8 jobs, all blocked before steps by GitHub account payment/spending limits; remote job execution did not occur.
