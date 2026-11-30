@@ -11,7 +11,7 @@ cmake --build build-release --config Release
 ctest --test-dir build-release -C Release --output-on-failure
 ```
 
-CTest currently registers **48 checks**: 46 C unit/differential programs, one C translation unit that includes all public headers together, and one C++11 translation unit that includes the same headers. The C++ check is added when a C++ compiler is available. `tests/direct_api_gaps.c` directly tests the 14 APIs that lacked root direct calls. Its checks use an explicit `CHECK` macro. Existing `assert`-based test programs undefine `NDEBUG` on their test targets, including Release.
+CTest previously registered **48 checks**: 46 C unit/differential programs, one C translation unit that includes all public headers together, and one C++11 translation unit that includes the same headers. The current tree registers **49**: 47 C unit/differential programs and the same two aggregate-header tests. The C++ check is added when a C++ compiler is available. `tests/direct_api_gaps.c` directly tests the 14 APIs that lacked root direct calls. Its checks use an explicit `CHECK` macro. Existing `assert`-based test programs undefine `NDEBUG` on their test targets, including Release.
 
 ## Executed strict host and sanitizer matrix
 
@@ -25,6 +25,8 @@ CTest currently registers **48 checks**: 46 C unit/differential programs, one C 
 - Strict flags: GCC/Clang `-std=c99 -Wall -Wextra -Wpedantic -Werror`; MSVC `/W4 /WX`.
 
 The new direct-gap test includes 100,000 fixed-seed cases each for ratio ceiling, checked left-shift and modulo phase delta. Other APIs have direct calls, deterministic/boundary tests, and preserved oracle tests in varied scope; this does not imply 100,000 differential cases for every API or exhaustive correctness.
+
+`tests/ring_distance_forward_u32_differential.c` tests capacities 1, 2, 3, 127, 128, 129, and `UINT32_MAX`, then 100,000 fixed-seed capacity/index pairs. The independent `uint64_t` modulo oracle also checks the inverse ring identity and unchanged output for zero capacity, out-of-range indices, and NULL. GCC 16.1.0 strict C99 Release full CTest passed 49/49 (3.60 s); MSVC 19.42.34444 strict Release targeted CTest passed 1/1 (0.21 s). No production algorithm change was needed.
 
 ## Hardware
 

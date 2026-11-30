@@ -7,7 +7,9 @@
 extern "C" {
 #endif
 
-/* Forward distance from `from` to `to` in a bounded ring. */
+/* Return (to - from) modulo capacity for indices in [0, capacity).
+ * capacity must be nonzero and distance must be non-NULL. On failure,
+ * *distance is unchanged. A valid result is always less than capacity. */
 bool temporis_ring_distance_forward_u32(uint32_t from,uint32_t to,uint32_t capacity,uint32_t *distance);
 
 #ifdef __cplusplus

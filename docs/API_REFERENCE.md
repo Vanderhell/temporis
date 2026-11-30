@@ -160,8 +160,8 @@ The public API has **57 callable operations**. Every operation has at least one 
 
 - Header: `temporis/ring_distance_forward_u32.h`
 - Declaration: `bool temporis_ring_distance_forward_u32(uint32_t from,uint32_t to,uint32_t capacity,uint32_t *distance);`
-- Direct test: `tests/dma_ring_advance_u32_differential.c`
-- Header contract: Forward distance from `from` to `to` in a bounded ring.
+- Direct test: `tests/dma_ring_advance_u32_differential.c`, `tests/ring_distance_forward_u32_differential.c`
+- Header contract: Return `(to - from) modulo capacity`; requires `capacity > 0` and `from,to < capacity`. Result is less than capacity. NULL output or invalid arguments fail without modifying the output.
 
 ## `temporis_ring_retreat_u32`
 
