@@ -1,4 +1,4 @@
-# Temporis API Reference
+﻿# Temporis API Reference
 
 The public API has **57 callable operations**. Every operation has at least one direct call in a CTest source. This inventory is generated from public headers and current tests. Header comments record the documented contracts; use the cited header and implementation for details beyond those comments.
 
@@ -105,7 +105,8 @@ The public API has **57 callable operations**. Every operation has at least one 
 - Header: `temporis/mod_phase_unwrap_i32.h`
 - Declaration: `bool temporis_mod_phase_unwrap_i32(uint32_t previous, uint32_t current, int32_t *delta);`
 - Direct test: `tests/direct_api_gaps.c`
-- Header contract: Return the shortest signed delta from previous to current modulo 2^32.
+- Header contract: Return the unique shortest signed delta from `previous` to `current` modulo 2^32, in the range `[-INT32_MAX, INT32_MAX]`. The exactly antipodal difference `2^31` is ambiguous and fails. A NULL output also fails; both failures preserve `*delta`. This represents modular phase/time-counter differences only when the true elapsed interval is within half the ring; it is not a general absolute-deadline comparison.
+- Direct validation: `tests/direct_api_gaps.c` checks wrap, antipodal rejection/output preservation and 100,000 deterministic pairs against a widened independent oracle.
 
 ## `temporis_occupancy_max_burst_u32`
 
@@ -390,3 +391,5 @@ The public API has **57 callable operations**. Every operation has at least one 
 - Header: `temporis/uart_fifo_time_to_full_q.h`
 - Declaration: `bool temporis_uart_fifo_time_to_full_q(uint32_t free_slots, uint32_t baud_bps, uint32_t bits_per_character, uint32_t *time_q16);`
 - Direct test: `tests/uart_fifo_time_to_full_q_test_fifo.c`
+
+
