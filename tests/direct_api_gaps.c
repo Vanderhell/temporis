@@ -28,6 +28,37 @@ static uint32_t next_u32(void)
     return rng_state;
 }
 
+
+static bool lora_reference(uint32_t payload_bytes, uint8_t spreading_factor,
+                           uint32_t bandwidth_hz, uint8_t coding_rate,
+                           bool crc_enabled, bool implicit_header,
+                           bool low_data_rate_optimize, uint16_t preamble_symbols,
+                           uint64_t *airtime)
+{
+    static const uint32_t bandwidths[] =
+        {7800u,10400u,15600u,20800u,31250u,41700u,62500u,125000u,250000u,500000u};
+    uint32_t i;
+    int64_t numerator, divisor, blocks;
+    uint64_t payload_symbols, quarter_symbols, n, d, q, rem;
+    if (airtime == NULL || payload_bytes > 255u || spreading_factor < 6u ||
+        spreading_factor > 12u || coding_rate < 1u || coding_rate > 4u ||
+        (spreading_factor == 6u && !implicit_header)) return false;
+    for (i=0u;i<sizeof bandwidths/sizeof bandwidths[0];++i)
+        if (bandwidth_hz==bandwidths[i]) break;
+    if (i==sizeof bandwidths/sizeof bandwidths[0]) return false;
+    divisor=4*((int64_t)spreading_factor-(low_data_rate_optimize?2:0));
+    numerator=8*(int64_t)payload_bytes-4*(int64_t)spreading_factor+28+
+              (crc_enabled?16:0)-(implicit_header?20:0);
+    blocks=numerator/divisor;
+    if (numerator%divisor>0) ++blocks;
+    payload_symbols=blocks>0?8u+(uint64_t)blocks*((uint64_t)coding_rate+4u):8u;
+    quarter_symbols=(uint64_t)preamble_symbols*4u+17u+payload_symbols*4u;
+    n=quarter_symbols*(UINT64_C(1)<<spreading_factor)*(UINT64_C(1)<<24);
+    d=(uint64_t)bandwidth_hz*4u; q=n/d; rem=n%d;
+    if (rem>d-rem || (rem==d-rem && (q&1u)!=0u)) ++q;
+    *airtime=q; return true;
+}
+
 int main(void)
 {
     uint32_t u = UINT32_C(0xdeadbeef), a, b;
@@ -112,6 +143,43 @@ int main(void)
         uint32_t x = next_u32(), y = x + (next_u32() & UINT32_C(0x3fffffff));
         CHECK(temporis_mod_phase_unwrap_i32(x, y, &delta));
         CHECK(delta >= 0 && (uint32_t)delta == y - x);
+    }
+
+    {
+        static const uint32_t bandwidths[] =
+            {7800u,10400u,15600u,20800u,31250u,41700u,62500u,125000u,250000u,500000u};
+        uint32_t iteration;
+        for (iteration=0u;iteration<UINT32_C(100000);++iteration) {
+            const uint32_t payload=next_u32()%256u;
+            const uint8_t sf=(uint8_t)(6u+next_u32()%7u);
+            const uint32_t bw=bandwidths[next_u32()%10u];
+            const uint8_t cr=(uint8_t)(1u+next_u32()%4u);
+            const bool crc=(next_u32()&1u)!=0u, implicit=(next_u32()&1u)!=0u;
+            const bool ldro=(next_u32()&1u)!=0u;
+            const uint16_t preamble=(uint16_t)next_u32();
+            uint64_t expected, actual=UINT64_C(0x123456789);
+            if (sf==6u && !implicit) {
+                CHECK(!temporis_lora_airtime_q24_seconds(payload,sf,bw,cr,crc,implicit,ldro,preamble,&actual));
+                CHECK(actual==UINT64_C(0x123456789));
+            } else {
+                CHECK(lora_reference(payload,sf,bw,cr,crc,implicit,ldro,preamble,&expected));
+                CHECK(temporis_lora_airtime_q24_seconds(payload,sf,bw,cr,crc,implicit,ldro,preamble,&actual));
+                CHECK(actual==expected);
+            }
+        }
+    }
+    {
+        uint32_t iteration;
+        for (iteration=0u;iteration<UINT32_C(100000);++iteration) {
+            const int64_t t1=(int64_t)(next_u32()%2000000001u)-INT64_C(1000000000);
+            const int64_t t2=(int64_t)(next_u32()%2000000001u)-INT64_C(1000000000);
+            const int64_t t3=(int64_t)(next_u32()%2000000001u)-INT64_C(1000000000);
+            const int64_t t4=(int64_t)(next_u32()%2000000001u)-INT64_C(1000000000);
+            const int64_t expected=(int64_t)(((long double)t2-(long double)t1+
+                                              (long double)t3-(long double)t4)/2.0L);
+            CHECK(temporis_timesync_offset_i64(t1,t2,t3,t4,&off));
+            CHECK(off==expected);
+        }
     }
     return 0;
 }
