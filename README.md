@@ -42,16 +42,7 @@ CMake exports the `Temporis::Temporis` target and supports installation and `fin
 
 ## Validation status
 
-All 57 public APIs have direct test calls. The recorded full host matrix passed 48/48 tests with GCC, Clang, and MSVC in Debug and Release; GCC ASan and UBSan each passed 48/48 on that revision. A later GCC 16.1 Release run passed the current 49/49 suite. ESP32-S3: HW NOT VERIFIED. Per-operation cycles and isolated flash, static RAM, and stack: NOT MEASURED. See [Testing](docs/TESTING.md), [Audit](docs/AUDIT.md), and [Performance](docs/PERFORMANCE.md).
-
-
 ## Documentation
-
-- [API reference](docs/API_REFERENCE.md)
-- [Functional guide](docs/FAMILY_GUIDE.md)
-- [Architecture](docs/ARCHITECTURE.md)
-- [Testing](docs/TESTING.md)
-- [Performance](docs/PERFORMANCE.md)
 
 ## License
 
