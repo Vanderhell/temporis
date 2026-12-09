@@ -1,6 +1,8 @@
-﻿#include <stdio.h>
+#include <stdio.h>
 #include <stddef.h>
+#ifdef HW_PROFILE_MODE
 void hw_trace_dump(void);
+#endif
 typedef int (*hw_test_fn)(void);
 typedef struct { const char *name; hw_test_fn run; } hw_test_case;
 int hw_test_0(void);
@@ -160,5 +162,7 @@ void app_main(void) {
   }
   if (passed==total) printf("TEMPORIS_HW_ALL_PASS|passed=%u/%u|first_failed=0\n",passed,total);
   else printf("TEMPORIS_HW_FAIL|passed=%u/%u|first_failed=%u\n",passed,total,first_failed);
+#ifdef HW_PROFILE_MODE
   hw_trace_dump();
+#endif
 }
